@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
   <title>You're invited to a Defio Challenge</title>
   <meta name="description" content="Join a 7-day Apple Health fitness challenge on Defio. Track steps, calories, or distance and compete live with friends." />
   <meta property="og:title" content="You're invited to a Defio Challenge!" />
@@ -13,7 +14,6 @@
   <meta name="apple-itunes-app" content="app-id=6759182850" />
   <link rel="icon" type="image/png" href="/assets/app-icon.png" />
   <link rel="stylesheet" href="/styles.css" />
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="21d01be5-c40f-4d1c-b23f-9cae0b568b01" data-domains="bakardan.com,www.bakardan.com,bonjour-citoyen.bakardan.com,defio.bakardan.com"></script>
   <style>
     .invite-wrap {
       max-width: 520px;
@@ -221,14 +221,6 @@
       var inviteSubtitle = document.getElementById("inviteSubtitle");
       var inviteMeta = document.getElementById("inviteMeta");
 
-      function trackUmami(eventName, props) {
-        try {
-          if (window.umami && typeof window.umami.track === "function") {
-            window.umami.track(eventName, props || {});
-          }
-        } catch (e) {}
-      }
-
       var didRecordClick = false;
       function recordClickOnce(trigger) {
         if (!code || didRecordClick) return Promise.resolve();
@@ -256,8 +248,6 @@
         codeBox.style.display = "flex";
         codeDisplay.textContent = formatCode(code);
 
-        trackUmami("invite_web_view", { code: code });
-
         // Immediately record deferred invite click so even automatic App Store redirect
         // or tapping the iOS Smart App Banner hands off the exact challenge after install.
         recordClickOnce("page_load");
@@ -268,7 +258,6 @@
         var skipAutoRedirect = params.get("stay") === "1";
         if (isIOS && !skipAutoRedirect) {
           setTimeout(function () {
-            trackUmami("invite_app_store_redirect", { code: code, trigger: "auto" });
             window.location.href = APP_STORE_URL;
           }, 700);
         }
@@ -310,13 +299,8 @@
           .catch(function () {});
       }
 
-      openAppLink.addEventListener("click", function () {
-        trackUmami("invite_open_app_tap", { code: code });
-      });
-
       copyCodeBtn.addEventListener("click", function () {
         if (!code) return;
-        trackUmami("invite_copy_code", { code: code });
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(code).then(function () {
             copyCodeBtn.textContent = "Copied!";
@@ -326,7 +310,6 @@
       });
 
       downloadBtn.addEventListener("click", function () {
-        trackUmami("invite_download_click", { code: code });
         if (code && navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText("defio-invite:" + code).catch(function () {});
         }
