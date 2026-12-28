@@ -1,0 +1,25 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "4SBNC93H2W.com.bakardan.defio"
+        ],
+        "components": [
+          {
+            "/": "/c/*",
+            "comment": "Defio challenge invite links"
+          },
+          {
+            "/": "/c/",
+            "comment": "Defio challenge invite links with query"
+          },
+          {
+            "/": "/c",
+            "comment": "Defio challenge invite links"
+          }
+        ]
+      }
+    ]
+  }
+}

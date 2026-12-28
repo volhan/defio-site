@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>You're invited to a Defio Challenge</title>
+  <meta name="description" content="Join a 7-day Apple Health fitness challenge on Defio. Track steps, calories, or distance and compete live with friends." />
+  <meta property="og:title" content="You're invited to a Defio Challenge!" />
+  <meta property="og:description" content="Download Defio to accept this fitness challenge and track steps, calories, or distance together." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://defio.bakardan.com/c/" />
+  <meta property="og:image" content="https://defio.bakardan.com/assets/app-icon.png" />
+  <meta name="apple-itunes-app" content="app-id=6759182850" />
+  <link rel="icon" type="image/png" href="/assets/app-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .invite-wrap {
+      max-width: 520px;
+      margin: 40px auto 64px;
+      padding: 0 20px;
+    }
+    .invite-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+    }
+    .invite-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      margin: 0 auto 14px;
+      display: block;
+    }
+    .invite-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(255, 107, 0, 0.14);
+      margin-bottom: 12px;
+    }
+    .invite-title {
+      font-size: 26px;
+      line-height: 1.2;
+      margin: 0 0 8px;
+    }
+    .invite-subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0 0 20px;
+    }
+    .invite-meta {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .invite-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .cta-primary {
+      display: block;
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, #ff6b00, #ff942e);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+    .cta-secondary {
+      display: block;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      margin-bottom: 16px;
+    }
+    .code-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      margin-top: 8px;
+    }
+    .code-label {
+      text-align: left;
+    }
+    .code-label small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .code-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+    .copy-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .steps-note {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">
+        <img src="/assets/app-icon.png" alt="Defio icon" />
+        <span>Defio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/">Overview</a>
+        <a href="/support">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="invite-wrap">
+    <div class="invite-card">
+      <img class="invite-icon" src="/assets/app-icon.png" alt="Defio" />
+      <div id="inviteBadge" class="invite-badge">Defio Challenge Invite</div>
+      <h1 id="inviteTitle" class="invite-title">You're invited to compete!</h1>
+      <p id="inviteSubtitle" class="invite-subtitle">
+        Download Defio on iOS to accept this challenge and track your progress automatically with Apple Health.
+      </p>
+
+      <div id="inviteMeta" class="invite-meta" style="display:none;"></div>
+
+      <button id="downloadBtn" class="cta-primary" type="button">
+        Download Defio &amp; Join
+      </button>
+
+      <a id="openAppLink" class="cta-secondary" href="defio://join">
+        Already have Defio? Open Challenge
+      </a>
+
+      <div id="codeBox" class="code-box" style="display:none;">
+        <div class="code-label">
+          <small>Invite code (auto-detected after install)</small>
+          <span id="codeDisplay" class="code-value"></span>
+        </div>
+        <button id="copyCodeBtn" class="copy-btn" type="button">Copy</button>
+      </div>
+
+      <p class="steps-note">
+        After downloading Defio and creating your account, your challenge invite will appear automatically so you can join in one tap.
+      </p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var APP_STORE_URL = "https://apps.apple.com/app/id6759182850";
+      var FUNCTIONS_BASE = "https://us-central1-defio-da3d3.cloudfunctions.net";
+
+      function normalizeCode(raw) {
+        if (!raw) return "";
+        return String(raw).replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+      }
+
+      function formatCode(code) {
+        if (code.length === 8) return code.slice(0, 4) + "-" + code.slice(4);
+        return code;
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var pathParts = window.location.pathname.split("/").filter(Boolean);
+      var rawCode = params.get("code") || (pathParts.length >= 2 ? pathParts[1] : "");
+      var code = normalizeCode(rawCode);
+
+      var openAppLink = document.getElementById("openAppLink");
+      var downloadBtn = document.getElementById("downloadBtn");
+      var codeBox = document.getElementById("codeBox");
+      var codeDisplay = document.getElementById("codeDisplay");
+      var copyCodeBtn = document.getElementById("copyCodeBtn");
+      var inviteBadge = document.getElementById("inviteBadge");
+      var inviteTitle = document.getElementById("inviteTitle");
+      var inviteSubtitle = document.getElementById("inviteSubtitle");
+      var inviteMeta = document.getElementById("inviteMeta");
+
+      var didRecordClick = false;
+      function recordClickOnce() {
+        if (!code || didRecordClick) return Promise.resolve();
+        didRecordClick = true;
+        var payload = JSON.stringify({ code: code });
+        try {
+          if (navigator.sendBeacon) {
+            var blob = new Blob([payload], { type: "application/json" });
+            navigator.sendBeacon(FUNCTIONS_BASE + "/recordChallengeInviteClick", blob);
+            return Promise.resolve();
+          }
+          return fetch(FUNCTIONS_BASE + "/recordChallengeInviteClick", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: payload,
+            keepalive: true
+          }).catch(function () {});
+        } catch (e) {
+          return Promise.resolve();
+        }
+      }
+
+      if (code) {
+        openAppLink.href = "defio://join?code=" + encodeURIComponent(code);
+        codeBox.style.display = "flex";
+        codeDisplay.textContent = formatCode(code);
+
+        // Immediately record deferred invite click so even automatic App Store redirect
+        // or tapping the iOS Smart App Banner hands off the exact challenge after install.
+        recordClickOnce();
+
+        // On iOS browsers (meaning Universal Link did not open an installed Defio app),
+        // redirect directly to the App Store so the user can download and join immediately.
+        var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+        var skipAutoRedirect = params.get("stay") === "1";
+        if (isIOS && !skipAutoRedirect) {
+          setTimeout(function () {
+            window.location.href = APP_STORE_URL;
+          }, 700);
+        }
+
+        fetch(FUNCTIONS_BASE + "/getChallengeInvitePreview?code=" + encodeURIComponent(code))
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (!data || !data.ok || !data.invite) return;
+            var inv = data.invite;
+            var metricLabel = inv.metric ? (inv.metric.charAt(0).toUpperCase() + inv.metric.slice(1)) : "Activity";
+            var inviter = inv.inviterUsername || "a friend";
+            if (inv.kind === "global") {
+              inviteBadge.textContent = "Weekly Global Challenge";
+              inviteTitle.textContent = inv.title || ("Weekly " + metricLabel);
+              inviteSubtitle.textContent = inviter + " invited you to compete globally this week on Defio.";
+            } else {
+              inviteBadge.textContent = "7-Day " + metricLabel + " Challenge";
+              inviteTitle.textContent = inv.title ? inv.title : (inviter + " challenged you!");
+              inviteSubtitle.textContent = inv.title
+                ? (inviter + " invited you to join a 7-day " + metricLabel.toLowerCase() + " challenge.")
+                : ("Accept " + inviter + "'s 7-day " + metricLabel.toLowerCase() + " challenge on Defio.");
+            }
+            inviteMeta.innerHTML = "";
+            var chips = [metricLabel];
+            if (inv.participantCount > 0) {
+              chips.push(inv.participantCount + (inv.participantCount === 1 ? " player" : " players"));
+            }
+            if (!inv.isJoinable) {
+              chips.push("Ended");
+            }
+            chips.forEach(function (label) {
+              var span = document.createElement("span");
+              span.className = "invite-chip";
+              span.textContent = label;
+              inviteMeta.appendChild(span);
+            });
+            inviteMeta.style.display = "flex";
+          })
+          .catch(function () {});
+      }
+
+      copyCodeBtn.addEventListener("click", function () {
+        if (!code) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(function () {
+            copyCodeBtn.textContent = "Copied!";
+            setTimeout(function () { copyCodeBtn.textContent = "Copy"; }, 1800);
+          }).catch(function () {});
+        }
+      });
+
+      downloadBtn.addEventListener("click", function () {
+        if (code && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText("defio-invite:" + code).catch(function () {});
+        }
+        recordClickOnce();
+        setTimeout(function () {
+          window.location.href = APP_STORE_URL;
+        }, 120);
+      });
+    })();
+  </script>
+</body>
+</html>
