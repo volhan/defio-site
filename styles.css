@@ -106,8 +106,35 @@ header {
 }
 
 .hero {
-  padding: 72px 0 56px;
+  padding: 40px 0 0;
   text-align: center;
+}
+
+.screenshots {
+  display: flex;
+  gap: 16px;
+  padding: 40px 24px;
+  margin: 0 -24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 24px;
+  background: radial-gradient(ellipse at center, rgba(255, 107, 0, 0.14), transparent 70%);
+}
+
+.screenshots img {
+  flex: none;
+  width: min(68vw, 224px);
+  height: auto;
+  border: 5px solid #191a1d;
+  border-radius: 14% / 6.5%;
+  box-shadow: 0 0 0 1px #636368, 0 12px 22px rgba(0, 0, 0, 0.16);
+  scroll-snap-align: start;
+}
+
+@media (min-width: 930px) {
+  .screenshots img {
+    width: calc((100% - 64px) / 5);
+  }
 }
 
 .app-icon-lg {
@@ -172,7 +199,7 @@ header {
 
 .btn-primary {
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #ffffff;
+  color: #15100b;
   box-shadow: 0 12px 28px rgba(255, 107, 0, 0.28);
 }
 
@@ -338,6 +365,20 @@ footer {
 }
 
 @media (max-width: 560px) {
+  .hero {
+    padding-top: 24px;
+  }
+  .app-icon-lg {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+  }
+  .screenshots {
+    margin: 0 -16px;
+    padding: 30px 16px;
+    scroll-padding-inline: 16px;
+  }
   .container {
     padding: 0 16px;
   }
